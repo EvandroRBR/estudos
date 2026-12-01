@@ -1,0 +1,47 @@
+- main [ref=e2]:
+  - generic [ref=e3]:
+    - heading "Laboratório de voz" [level=1] [ref=e4]
+    - paragraph [ref=e5]: Converse com as vozes da OpenAI e veja quanto custa cada teste.
+  - generic [ref=e6]:
+    - region "Teste de voz" [ref=e7]:
+      - heading "Teste de voz" [level=2] [ref=e8]
+      - generic [ref=e9]:
+        - group [ref=e10]:
+          - generic [ref=e11]:
+            - generic [ref=e12]:
+              - text: Modelo
+              - combobox "Modelo" [ref=e13]:
+                - option "GPT-Live 1.1" [selected]
+                - option "GPT-Live 1 (legado)"
+            - generic [ref=e14]:
+              - text: Voz
+              - combobox "Voz" [ref=e15]:
+                - option "Gleam" [selected]
+                - option "Bossa (português brasileiro)"
+                - option "Tempo (português brasileiro)"
+                - option "Marin"
+                - option "Cedar"
+          - generic [ref=e16]:
+            - checkbox "Delegar ao GPT-6 Luna" [ref=e17]
+            - generic [ref=e18]: Delegar ao GPT-6 Luna
+        - generic [ref=e19]:
+          - button "Iniciar teste" [ref=e20] [cursor=pointer]
+          - button "Encerrar" [disabled] [ref=e21]
+      - status [ref=e22]: Escolha uma voz e inicie o teste.
+    - region "Custo do teste" [ref=e23]:
+      - heading "Custo do teste" [level=2] [ref=e24]
+      - paragraph [ref=e25]: —
+      - paragraph [ref=e26]: Inicie um teste para medir o consumo.
+      - generic [ref=e27]:
+        - generic [ref=e28]:
+          - term [ref=e29]: Voz
+          - definition [ref=e30]: —
+        - generic [ref=e31]:
+          - term [ref=e32]: Delegação
+          - definition [ref=e33]: —
+      - group [ref=e34]:
+        - generic "Como o custo é calculado?" [ref=e35] [cursor=pointer]
+  - region "Histórico de testes" [ref=e36]:
+    - heading "Histórico de testes" [level=2] [ref=e37]
+    - paragraph [ref=e38]: Os custos aparecem aqui quando um teste termina.
+    - list

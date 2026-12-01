@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Laboratório de voz</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/app.js"></script>
+</head>
+<body>
+    <main>
+        <header class="page-header">
+            <h1>Laboratório de voz</h1>
+            <p>Converse com as vozes da OpenAI e veja quanto custa cada teste.</p>
+        </header>
+
+        <div class="dashboard">
+            <section class="card" aria-labelledby="test-heading">
+                <h2 id="test-heading">Teste de voz</h2>
+                <form id="settings">
+                    <fieldset id="options" disabled>
+                        <div class="selects">
+                            <div><label for="model">Modelo</label><select id="model"></select></div>
+                            <div><label for="voice">Voz</label><select id="voice"></select></div>
+                        </div>
+                        <label class="delegation">
+                            <input id="delegate" type="checkbox">
+                            <span>Delegar ao GPT-6 Luna</span>
+                        </label>
+                        <p id="example" class="hint" hidden>Experimente dizer “Peça ao Luna três ideias para aprender inglês.”</p>
+                    </fieldset>
+                    <div class="actions">
+                        <button id="start" type="submit" disabled>Iniciar teste</button>
+                        <button id="stop" class="secondary" type="button" disabled>Encerrar</button>
+                    </div>
+                </form>
+                <p id="status" class="status" role="status">Carregando modelos e vozes…</p>
+                <audio id="playback" aria-label="Áudio da resposta" controls autoplay hidden></audio>
+            </section>
+
+            <section class="card costs" aria-labelledby="cost-heading">
+                <h2 id="cost-heading">Custo do teste</h2>
+                <p id="total" class="amount">—</p>
+                <p id="measurement" class="hint">Inicie um teste para medir o consumo.</p>
+                <dl>
+                    <div><dt id="voice-duration">Voz</dt><dd id="voice-cost">—</dd></div>
+                    <div><dt>Delegação</dt><dd id="backend-cost">—</dd></div>
+                </dl>
+                <ul id="tokens" class="tokens" hidden></ul>
+                <details>
+                    <summary>Como o custo é calculado?</summary>
+                    <p id="rates"></p>
+                    <p id="backend-rates"></p>
+                    <p>O painel estima o valor em dólares usando o consumo informado pela API. <a href="https://developers.openai.com/api/docs/pricing">Tarifas oficiais da OpenAI</a></p>
+                </details>
+            </section>
+        </div>
+
+        <section class="card history" aria-labelledby="history-heading">
+            <h2 id="history-heading">Histórico de testes</h2>
+            <p id="empty" class="hint">Os custos aparecem aqui quando um teste termina.</p>
+            <ul id="history"></ul>
+        </section>
+    </main>
+</body>
+</html>
