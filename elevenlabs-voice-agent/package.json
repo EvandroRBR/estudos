@@ -1,0 +1,23 @@
+{
+  "name": "elevenlabs-voice-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "setup": "node --env-file-if-exists=.env server/setup.js",
+    "build": "vite build",
+    "prestart": "npm run build",
+    "start": "node --env-file-if-exists=.env server/index.js"
+  },
+  "dependencies": {
+    "@elevenlabs/client": "^1.38.0",
+    "@elevenlabs/elevenlabs-js": "^2.80.0",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  }
+}

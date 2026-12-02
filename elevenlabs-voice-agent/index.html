@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agente de voz</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Agente de voz</h1>
+      <p>Permita o acesso ao microfone para conversar com o agente da ElevenLabs.</p>
+
+      <button id="conversation-button" type="button" disabled>Iniciar conversa</button>
+      <p id="conversation-status" data-state="idle" role="status">Pronto para iniciar.</p>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

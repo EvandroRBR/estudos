@@ -1,0 +1,89 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #1c2720;
+  background: #f3f4ec;
+}
+
+body {
+  display: grid;
+  min-height: 100vh;
+  margin: 0;
+  place-items: center;
+}
+
+main {
+  box-sizing: border-box;
+  width: 32rem;
+  padding: 3rem;
+  border: 1px solid #d7dccd;
+  border-radius: 1.5rem;
+  background: #fffefa;
+  box-shadow: 0 1rem 3rem #2331210c;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+p {
+  margin: 0.9rem 0 0;
+  color: #4e5d50;
+  line-height: 1.55;
+}
+
+button {
+  min-height: 3rem;
+  margin-top: 1.75rem;
+  padding: 0.65rem 1.2rem;
+  border: 0;
+  border-radius: 0.65rem;
+  background: #255843;
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover:enabled {
+  background: #194632;
+}
+
+button:focus-visible {
+  outline: 2px solid #255843;
+  outline-offset: 4px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#conversation-status {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+}
+
+#conversation-status::before {
+  content: "";
+  flex: 0 0 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+#conversation-status[data-state="connected"] {
+  color: #236243;
+}
+
+#conversation-status[data-state="busy"] {
+  color: #785425;
+}
+
+#conversation-status[data-state="error"] {
+  color: #8e332c;
+}

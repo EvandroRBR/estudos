@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="color-scheme" content="dark">
+    <title>Laboratório de voz — Gemini</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/app.js"></script>
+</head>
+<body>
+    <main>
+        <header class="page-header">
+            <h1>Laboratório de voz — Gemini</h1>
+            <p>Converse por voz com os modelos da Gemini Live API, acompanhe áudio e transcrição e estime o gasto na sua API key.</p>
+        </header>
+
+        <div class="dashboard">
+            <section class="card" aria-labelledby="voice-heading">
+                <h2 id="voice-heading">Conversa por voz</h2>
+                <form id="settings">
+                    <fieldset id="options" disabled>
+                        <div class="selects">
+                            <div>
+                                <label for="model">Modelo</label>
+                                <select id="model"></select>
+                            </div>
+                            <div>
+                                <label for="voice">Voz</label>
+                                <select id="voice"></select>
+                            </div>
+                        </div>
+                        <p id="model-description" class="hint model-description"></p>
+                    </fieldset>
+                    <div class="actions">
+                        <button id="start" type="submit" disabled>Iniciar conversa</button>
+                        <button id="stop" class="secondary" type="button" disabled>Encerrar</button>
+                    </div>
+                </form>
+                <p id="status" class="status" role="status">Carregando modelos e vozes…</p>
+
+                <div id="recordings" class="recordings" hidden>
+                    <div id="model-recording" class="recording-row" hidden>
+                        <div class="recording-head">
+                            <span>Áudio do Gemini</span>
+                            <a id="model-download" download="gemini-resposta.wav">Baixar WAV</a>
+                        </div>
+                        <audio id="model-audio" controls></audio>
+                    </div>
+                    <div id="user-recording" class="recording-row" hidden>
+                        <div class="recording-head">
+                            <span>Seu áudio (microfone)</span>
+                            <a id="user-download" download="usuario-microfone.wav">Baixar WAV</a>
+                        </div>
+                        <audio id="user-audio" controls></audio>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card costs" aria-labelledby="cost-heading">
+                <h2 id="cost-heading">Estimativa de custo</h2>
+                <p id="total" class="amount">—</p>
+                <p id="measurement" class="hint">Inicie uma conversa para medir o consumo.</p>
+                <dl>
+                    <div><dt>Entrada (áudio + texto)</dt><dd id="input-cost">—</dd></div>
+                    <div><dt>Saída (áudio + texto)</dt><dd id="output-cost">—</dd></div>
+                    <div><dt>Áudio trafegado</dt><dd id="audio-duration">—</dd></div>
+                </dl>
+                <ul id="tokens" class="tokens" hidden></ul>
+                <details>
+                    <summary>Como o custo é calculado?</summary>
+                    <p id="rates"></p>
+                    <p>Na Live API o contexto acumulado é reprocessado a cada turno, por isso o painel consolida o <code>usageMetadata</code> informado ao final de cada turno usando os preços da tier paga. <a id="pricing-link" href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noreferrer">Tarifas oficiais da Gemini API</a></p>
+                </details>
+            </section>
+        </div>
+
+        <section class="card transcript-card" aria-labelledby="transcript-heading">
+            <div class="section-head">
+                <h2 id="transcript-heading">Transcrição</h2>
+                <div class="inline-actions">
+                    <button id="copy-transcript" class="secondary small" type="button" disabled>Copiar transcrição</button>
+                    <button id="clear-transcript" class="secondary small" type="button" disabled>Limpar</button>
+                </div>
+            </div>
+            <p id="transcript-empty" class="hint">A transcrição da sua fala e das respostas do Gemini aparecerá aqui em tempo real.</p>
+            <div id="transcript" class="transcript"></div>
+        </section>
+
+        <section class="card history" aria-labelledby="history-heading">
+            <div class="section-head">
+                <h2 id="history-heading">Histórico de conversas</h2>
+                <p class="cumulative">Total estimado na API key: <strong id="session-total">US$ 0,00</strong></p>
+            </div>
+            <p id="empty" class="hint">Os custos estimados aparecem aqui quando uma conversa termina.</p>
+            <ul id="history"></ul>
+        </section>
+    </main>
+</body>
+</html>
