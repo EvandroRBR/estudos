@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { voiceConfig } from "../audio.ts";
+import { voiceConfig } from "./audio.ts";
 import { applyUsageEvent, createUsage, summarizeUsage } from "./usage.js";
 
 const modelRate = voiceConfig.models[0].activeUsdPerMinute;

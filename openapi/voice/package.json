@@ -1,0 +1,19 @@
+{
+  "name": "openapi-voice",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "voice": "node --env-file-if-exists=.env voice-server.ts",
+    "test:voice": "node --test --test-isolation=none usage.test.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "openai": "^7.63.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}

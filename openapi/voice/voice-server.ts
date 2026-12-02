@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import express, { type ErrorRequestHandler } from "express";
 import OpenAI from "openai";
-import { createVoiceSession, voiceConfig, type VoiceSessionOffer } from "../audio.ts";
+import { createVoiceSession, voiceConfig, type VoiceSessionOffer } from "./audio.ts";
 
 const app = express();
 const port = 3333;
@@ -12,7 +12,7 @@ const assets = new Map([
     ["/app.js", "app.js"],
     ["/usage.js", "usage.js"],
 ]);
-const assetDirectory = fileURLToPath(new URL("./voice/", import.meta.url));
+const assetDirectory = fileURLToPath(new URL("./", import.meta.url));
 
 app.disable("x-powered-by");
 app.use((request, response, next) => {
